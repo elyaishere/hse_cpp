@@ -95,7 +95,8 @@ T parallel_accumulate(Iterator first, Iterator last, T init,
 }
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
+
   const auto cpus = get_cpus();
   if (cpus.empty()) {
     std::cerr << "no CPUs available\n";
@@ -104,7 +105,7 @@ int main() {
 
   constexpr size_t number_count = 10'000'000;
   constexpr int trials = 9;
-  const size_t thread_count = std::min(cpus.size(), number_count);
+  const size_t thread_count = std::stoi(argv[1]); //std::min(cpus.size(), number_count);
 
   std::vector<uint64_t> numbers(number_count);
   std::iota(numbers.begin(), numbers.end(), uint64_t{1});
